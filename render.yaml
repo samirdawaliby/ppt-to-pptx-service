@@ -1,0 +1,14 @@
+# Configuration Render.com - deploiement auto depuis GitHub
+# https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: ppt-to-pptx-service
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
